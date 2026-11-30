@@ -1,8 +1,7 @@
 from django.contrib import admin
-from django.urls import path
-from mathapp import views
+from django.urls import path, include
+
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('areaofsurface/',views.surfacearea,name="areaofsurface"),
-    path('',views.surfacearea,name="areaofsurfaceroot")
+    path('', include('mathapp.urls')),
 ]
